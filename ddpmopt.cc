@@ -84,12 +84,8 @@ int main(int argc, const char* argv[]) {
       assert(in[in.size() - 1][0].rows() == in[0][0].rows() &&
         in[in.size() - 1][0].cols() == in[0][0].cols());
     }
-    // N.B. if we cannot predict at all, 3 candidates of them could take one.
-    //      we're betting 0 << |integrate (prediction tensor dot target)|,
-    //      however they're not stable on each of the index even reseed they
-    //      often get almost the same quality result.
-    //      if there's many much of the calculation time order, we can get each
-    //      whole context driven result also brute force loop#.
+    // N.B. sectional measurement condition needs at least 3 step
+    //      either the context length needs 81 / 2 steps in default.
     const int loop(argv[1][1] == '1' ? int(1) :
       min(int(3), int(in.size() / 40) ));
     const int n((in.size() - loop + 1) / loop);
@@ -103,13 +99,8 @@ int main(int argc, const char* argv[]) {
       vector<SimpleMatrix<num_t> > work;
       if(! loadp2or3<num_t>(work, argv[i0])) continue;
       work = normalize<num_t>(work);
-      int seed(loop22<num_t>() + infBase() + 1);
-      int seed1;
-      for(seed1 = 1;
-        seed1 <= int(log(num_t(seed + seed1)) / log(num_t(2))); seed1 ++) ;
-      seed += seed1;
-      const int px(work[0].rows() / seed / 2);
-      assert(0 < px);
+      const int px(work[0].rows() / 40);
+      if(px <= 0) continue;
       vector<SimpleMatrix<num_t> > wwork(work.size());
       for(int j = 0; j < wwork.size(); j ++)
         wwork[j].resize(work[0].rows() + px, work[0].cols()).O(
