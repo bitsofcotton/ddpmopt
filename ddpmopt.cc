@@ -120,7 +120,7 @@ int main(int argc, const char* argv[]) {
         for(int j = 0; j < v[i].size(); j ++) v[i][j] = move(work[j].row(i));
       }
       for(int j = 0; j < px; j ++) {
-        SimpleVector<SimpleVector<num_t> > q(predVec<num_t, 2, true>(skipX<
+        SimpleVector<SimpleVector<num_t> > q(predVec<num_t, 2>(skipX<
           vector<SimpleVector<num_t> > >(v, j + 1), 2, to_string(j) +
             string("/") + to_string(px) ) );
         for(int i = 0; i < wwork.size(); i ++)
