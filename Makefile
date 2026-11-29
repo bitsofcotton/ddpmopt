@@ -37,6 +37,7 @@ CXXFLAGS+=	-D_ARCFOUR_
 #CXXFLAGS+=	-D_P_RAW_
 # N.B. ddpmopt test
 #CXXFLAGS+=	-D_P_TEST_
+#CXXFLAGS+=	-D_P_TEST_SKEW_
 # cf. -DMI_OVERRIDE=off
 MPFLAGS+=	-I/usr/local/include -D_MIMALLOC_
 MPFLAGS+=	-L/usr/local/lib -lmimalloc
