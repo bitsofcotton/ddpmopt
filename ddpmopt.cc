@@ -84,16 +84,10 @@ int main(int argc, const char* argv[]) {
       assert(in[in.size() - 1][0].rows() == in[0][0].rows() &&
         in[in.size() - 1][0].cols() == in[0][0].cols());
     }
-    // N.B. sectional measurement condition needs at least 3 step
-    //      either the context length needs 81 / 2 steps in default.
-    const int loop(argv[1][1] == '1' ? int(1) :
-      min(int(3), int(in.size() / 40) ));
-    const int n((in.size() - loop + 1) / loop);
-    for(int i = 0; i < loop; i ++)
-      savep2or3<num_t>(argv[1][1] == '1' ? "predg.ppm" : (string("predg") +
-        to_string(i) + string(".ppm")).c_str(), predMat<num_t, 2>(skipX<
-          vector<SimpleMatrix<num_t> > >(in.subVector(in.size() - n * (i + 1)
-            - i, n * (i + 1)), i + 1), 3, string(" pred") ) );
+    // N.B. sectional measureament plausible one, not exact meaning but
+    //      3 step average meaning.
+    if(! savep2or3<num_t>("predg.ppm", predMat<num_t, 2>(move(in), 3,
+      string(" pred") )) ) cerr << "failed to save." << endl;
   } else if(m == 'q')
     for(int i0 = 2; i0 < argc; i0 ++) {
       vector<SimpleMatrix<num_t> > work;
